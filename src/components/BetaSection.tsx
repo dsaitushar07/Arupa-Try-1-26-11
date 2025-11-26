@@ -158,6 +158,9 @@
 import { BorderBeam } from "./ui/border-beam";
 import React, { useState, useEffect } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
+import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
+import { cn } from "@/lib/utils";
+
 import {
   CheckCircle,
   ArrowRight,
@@ -220,8 +223,23 @@ const BetaSection: React.FC<BetaSectionProps> = ({ preFilledQuestion }) => {
   return (
     <section
       id="beta"
-      className="min-h-screen flex items-center py-3 bg-[#0B0B0F] relative"
+      className="min-h-screen flex items-center py-20 bg-[#0B0B0F] relative overflow-hidden"
     >
+      {/* FULL-WIDTH ANIMATED GRID PATTERN */}
+      <AnimatedGridPattern
+        numSquares={30}
+        maxOpacity={0.15}
+        duration={3}
+        repeatDelay={1}
+        className={cn(
+          "absolute inset-0 -z-10",
+          "opacity-40",
+          "[mask-image:radial-gradient(600px_circle_at_center,white,transparent)]",
+          "skew-y-6"
+        )}
+      />
+
+      {/* CONTAINER */}
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-xl mx-auto text-center">
           {/* Heading */}
@@ -234,15 +252,15 @@ const BetaSection: React.FC<BetaSectionProps> = ({ preFilledQuestion }) => {
             <span className="text-amber-100">NextGen AI</span>
           </p>
 
-          {/* ────────────────────────── FORM ────────────────────────── */}
+          {/* ───────────────── FORM ───────────────── */}
           {!isSuccess ? (
             <form
               onSubmit={handleSubmit(onSubmit)}
               className="
-                flex flex-col gap-5 bg-white/5 backdrop-blur-xl 
-                p-8 rounded-3xl border border-white/10 
-                shadow-[0_0_40px_rgba(0,0,0,0.4)] transition-all
-              "
+            flex flex-col gap-5 bg-white/5 backdrop-blur-xl 
+            p-8 rounded-3xl border border-white/10 
+            shadow-[0_0_40px_rgba(0,0,0,0.4)] transition-all shadow-lg shadow-indigo-400
+          "
             >
               {/* Name */}
               <div>
@@ -289,10 +307,10 @@ const BetaSection: React.FC<BetaSectionProps> = ({ preFilledQuestion }) => {
                     required: "Please select a domain",
                   })}
                   className={`
-    ${inputClasses} 
-    appearance-none cursor-pointer 
-    bg-[#141417]/80 text-gray-200
-  `}
+                ${inputClasses} 
+                appearance-none cursor-pointer 
+                bg-[#141417]/80 text-gray-200
+              `}
                 >
                   <option value="" className="bg-[#141417] text-gray-400">
                     Select Your Domain
@@ -356,12 +374,12 @@ const BetaSection: React.FC<BetaSectionProps> = ({ preFilledQuestion }) => {
                 type="submit"
                 disabled={isSubmitting}
                 className="
-                  bg-gradient-to-r from-blue-500 to-violet-500 
-                  rounded-full py-4 px-8 text-lg font-bold 
-                  text-white flex items-center justify-center gap-3
-                  transition-all hover:scale-[1.03] active:scale-[0.97]
-                  disabled:opacity-60 disabled:cursor-not-allowed
-                "
+              bg-gradient-to-r from-blue-500 to-violet-500 
+              rounded-full py-4 px-8 text-lg font-bold 
+              text-white flex items-center justify-center gap-3
+              transition-all hover:scale-[1.03] active:scale-[0.97]
+              disabled:opacity-60 disabled:cursor-not-allowed
+            "
               >
                 {isSubmitting ? (
                   <>
@@ -377,7 +395,6 @@ const BetaSection: React.FC<BetaSectionProps> = ({ preFilledQuestion }) => {
               </button>
             </form>
           ) : (
-            /* Success State */
             <div className="animate-fade-up bg-white/5 backdrop-blur-xl p-10 rounded-3xl border border-white/10 shadow-lg">
               <div className="w-24 h-24 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-full flex items-center justify-center text-4xl mx-auto mb-8">
                 <CheckCircle className="w-12 h-12" />
@@ -393,7 +410,7 @@ const BetaSection: React.FC<BetaSectionProps> = ({ preFilledQuestion }) => {
           )}
 
           {/* Pilot Badge */}
-          <div className="inline-flex items-center gap-3 mt-6 px-7 py-3 bg-neutral-900/80 backdrop-blur-md border border-white/10 rounded-full font-bold text-sm text-gray-300 font-quick mb-8">
+          <div className="inline-flex items-center gap-3 mt-8 px-7 py-3 bg-neutral-900/80 backdrop-blur-md border border-white/10 rounded-full font-bold text-sm text-gray-300 font-quick mb-8">
             <Calendar className="w-4 h-4 text-amber-100" />
             Healthcare Pilot Q1 2026
             <BorderBeam

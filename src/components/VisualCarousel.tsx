@@ -2,8 +2,8 @@ import Heart from "../assets/Heart_4.jpg";
 import FinanceImg from "../assets/Fin_1.jpg";
 import TechImg from "../assets/Tech_2.jpg";
 import LegalImg from "../assets/Legal_2.jpg";
-import CareerImg from "../assets/Tech_2.jpg";
 import BusinessImg from "../assets/Bin_2.jpg";
+import CareerImg2 from "../assets/a career.png";
 
 const cards = [
   {
@@ -31,7 +31,7 @@ const cards = [
     gradient: "from-amber-500/20 to-amber-600/20",
   },
   {
-    icon: CareerImg,
+    icon: CareerImg2,
     label: "Career",
     color: "text-emerald-400",
     gradient: "from-emerald-500/20 to-emerald-600/20",
